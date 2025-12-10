@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>I Love You — Surprise</title>
+<style>
+body{
+    margin:0;
+    background:#0d0d1a;
+    font-family:Arial, sans-serif;
+    color:white;
+    overflow-x:hidden;
+}
+.container{
+    width:90%;
+    max-width:420px;
+    margin:80px auto;
+    background:rgba(255,255,255,0.05);
+    padding:30px;
+    border-radius:20px;
+    text-align:center;
+    box-shadow:0 0 25px rgba(255,0,100,0.3);
+}
+h1{
+    font-size:32px;
+    font-weight:700;
+    color:#ff9acb;
+    text-shadow:0 0 15px #ff4fa3;
+}
+input{
+    width:90%;
+    padding:15px;
+    margin-top:20px;
+    border:none;
+    border-radius:12px;
+    background:rgba(255,255,255,0.1);
+    color:white;
+    font-size:18px;
+    text-align:center;
+}
+button{
+    padding:12px 25px;
+    margin-top:25px;
+    font-size:18px;
+    border:none;
+    border-radius:12px;
+    background:#ff7db3;
+    color:white;
+    box-shadow:0 0 18px #ff4fa3;
+    cursor:pointer;
+}
+#loveExplosion{
+    position:fixed;
+    top:0; left:0;
+    width:100%;
+    height:100%;
+    pointer-events:none;
+    overflow:hidden;
+}
+.heart{
+    position:absolute;
+    font-size:22px;
+    animation:floatUp 3s linear forwards;
+}
+@keyframes floatUp{
+    0%{transform:translateY(0) scale(1); opacity:1;}
+    100%{transform:translateY(-200px) scale(1.8); opacity:0;}
+}
+.message{
+    font-size:30px;
+    font-weight:700;
+    color:#ffaad7;
+    text-shadow:0 0 20px #ff4fa3;
+    margin-top:60px;
+}
+</style>
+</head>
+<body>
+
+<!-- Musik latar online -->
+<audio id="bgm" src="https://cdn.pixabay.com/download/audio/2023/03/29/audio_1d8f0f1630.mp3?filename=sweet-anime-love-112345.mp3" loop></audio>
+
+<div id="page1" class="container">
+    <h1>I Love You ❤️</h1>
+    <p>Sebuah kejutan manis untukmu 💖</p>
+    <input id="nameInput" placeholder="Masukkan Nama">
+    <button onclick="goLove()">Kirim Love 💗</button>
+</div>
+
+<div id="page2" class="container" style="display:none;">
+    <h1>💖 Untukmu 💖</h1>
+    <div id="loveText" class="message"></div>
+</div>
+
+<div id="loveExplosion"></div>
+
+<script>
+function goLove(){
+    let nama = document.getElementById('nameInput').value.trim();
+    if(nama === '') nama = 'Kamu';
+
+    // Play musik setelah tombol ditekan
+    let bgm = document.getElementById("bgm");
+    bgm.volume = 0.6;
+    bgm.play().catch(e => console.log("Autoplay diblokir:", e));
+
+    document.getElementById('page1').style.display='none';
+    document.getElementById('page2').style.display='block';
+
+    document.getElementById('loveText').innerHTML = 
+        nama + ', kamu adalah hal terindah dalam hidupku ❤️';
+
+    heartBoom();
+}
+
+function heartBoom(){
+    for(let i=0; i<40; i++){
+        let heart = document.createElement('div');
+        heart.className='heart';
+        heart.style.left = Math.random()*100 + '%';
+        heart.style.top = '100%';
+        heart.style.animationDelay = (Math.random()*0.5)+'s';
+        heart.innerHTML = '💖';
+        document.getElementById('loveExplosion').appendChild(heart);
+
+        setTimeout(()=>{ heart.remove(); },3000);
+    }
+}
+
+// --- btn love click alert ---
+document.getElementById('btnLove').addEventListener('click', () => {
+    alert("💖 Aku sayang kamu! 💖");
+});
+</script>
+
+</body>
+</html>
